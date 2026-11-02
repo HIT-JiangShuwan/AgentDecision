@@ -1,0 +1,61 @@
+# RxR-CE guide + Intern-Decision/CWP。
+# 任务/数据：RxR-VLN-CE v0（30°、0.25m、3m 成功、nDTW）。
+# 相机：CWP 权重需要 RGB 224 / FoV 90 / 相机高 1.25，不是 R2R-CE，也不是 RxR-Habitat Challenge 的 640×480 FoV 79。
+# @package _global_
+
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/task: vln_r2r
+  - /habitat/simulator/sensor_setups@habitat.simulator.agents.main_agent: rgbd_agent
+  - /habitat/dataset/vln: mp3d_r2r
+  - _self_
+
+habitat:
+  environment:
+    max_episode_steps: 500
+    iterator_options:
+      max_scene_repeat_steps: 500000
+      shuffle: False
+  simulator:
+    agents:
+      main_agent:
+        sim_sensors:
+          rgb_sensor:
+            width: 224
+            height: 224
+            hfov: 90
+            position: [0.0, 1.25, 0.0]
+            type: HabitatSimRGBSensor
+          depth_sensor:
+            width: 256
+            height: 256
+            hfov: 90
+            position: [0.0, 1.25, 0.0]
+            min_depth: 0.0
+            max_depth: 10.0
+            type: HabitatSimDepthSensor
+    forward_step_size: 0.25
+    turn_angle: 30
+    habitat_sim_v0:
+      gpu_device_id: 0
+  task:
+    measurements:
+      distance_to_goal:
+        type: DistanceToGoal
+        distance_to: POINT
+      success:
+        type: Success
+        success_distance: 3.0
+      spl:
+        type: SPL
+      oracle_success:
+        type: OracleSuccess
+      oracle_navigation_error:
+        type: OracleNavigationError
+      ndtw:
+        type: NDTW
+  dataset:
+    type: RxR-VLN-CE-v1
+    split: val_unseen
+    scenes_dir: /data/yinxin/VLN-CE/data/scene_datasets
+    data_path: /data/yinxin/VLN-CE/data/datasets/RxR_VLNCE_v0/{split}/{split}_guide.json.gz
