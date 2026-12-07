@@ -1,4 +1,4 @@
-"""PolarNav-Sim：CWP + Jev 连续视觉语言导航课程级等价复现。
+"""PolarNav-Sim：CWP + Jev 连续视觉语言导航教学级等价复现。
 
 主要模块
 --------
